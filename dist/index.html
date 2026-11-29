@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive e-commerce traffic and conversion dashboard with synthetic data.">
+  <meta name="color-scheme" content="light">
+  <title>Traffic Analytics</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="dashboard.mjs"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Dashboard navigation">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Traffic Analytics</span></div>
+      <nav class="navigation">
+        <a href="#overview" aria-current="page">Overview</a>
+        <a href="#channels">Channels</a>
+        <a href="#orders">Order reconciliation</a>
+        <a href="#sources">Data sources</a>
+      </nav>
+      <div class="sidebar-note">Portfolio demo<br><span>Konstantin Meshkov</span></div>
+    </aside>
+    <main id="overview">
+      <header class="top">
+        <div>
+          <p class="eyebrow">E-commerce analytics</p>
+          <h1>Traffic overview</h1>
+          <p class="intro">Follow visits through the funnel and reconcile orders against the ledger.</p>
+        </div>
+        <span class="data-label">Synthetic data</span>
+      </header>
+      <form class="filters" aria-label="Report filters">
+        <fieldset class="segments">
+          <legend>Reporting period</legend>
+          <label><input type="radio" name="period" value="7"><span>7 days</span></label>
+          <label><input type="radio" name="period" value="14" checked><span>14 days</span></label>
+          <label><input type="radio" name="period" value="30"><span>30 days</span></label>
+        </fieldset>
+        <div class="filter-right">
+          <label class="channel-control">Channel <select name="channel" id="channel"><option value="">All channels</option></select></label>
+          <button id="export-report" type="button">Export CSV</button>
+        </div>
+      </form>
+      <p id="period-summary" class="period-summary" aria-live="polite"></p>
+      <section class="metrics" id="metrics" aria-label="Key metrics"></section>
+      <div class="analysis">
+        <section class="panel trend">
+          <div class="panel-heading">
+            <div><h2>Traffic trend</h2><p>Daily activity in the selected period</p></div>
+            <label><span class="sr-only">Trend metric</span><select id="trend-metric"><option value="visits">Visits</option><option value="carts">Cart adds</option><option value="orders">Orders</option></select></label>
+          </div>
+          <canvas id="trend" role="img" aria-label="Daily traffic trend"></canvas>
+          <p id="chart-summary" class="sr-only"></p>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><div><h2>Conversion funnel</h2><p>Share of visits that reached each stage</p></div></div>
+          <div id="funnel" class="funnel"></div>
+        </section>
+      </div>
+      <section class="panel detail" id="channels">
+        <div class="panel-heading"><div><h2>Channel performance</h2><p>Traffic and conversion by acquisition source</p></div></div>
+        <div class="table-scroll"><table><thead><tr><th scope="col">Channel</th><th scope="col">Visits</th><th scope="col">Cart adds</th><th scope="col">Orders</th><th scope="col">Conversion</th></tr></thead><tbody id="channel-table"></tbody></table></div>
+      </section>
+      <section class="panel detail" id="orders">
+        <div class="panel-heading">
+          <div><h2>Order reconciliation</h2><p id="order-summary"></p></div>
+          <label><span class="sr-only">Reconciliation status</span><select id="order-status"><option value="">All statuses</option><option value="matched">Matched</option><option value="missing">Missing from ledger</option><option value="mismatch">Amount mismatch</option></select></label>
+        </div>
+        <div class="table-scroll"><table><thead><tr><th scope="col">Order</th><th scope="col">Channel</th><th scope="col">Date</th><th scope="col">Order amount</th><th scope="col">Ledger amount</th><th scope="col">Status</th></tr></thead><tbody id="orders-table"></tbody></table></div>
+        <div class="pagination" id="pagination"><button type="button" id="previous-page">Previous</button><span id="page-number" aria-live="polite"></span><button type="button" id="next-page">Next</button></div>
+      </section>
+      <section class="panel detail" id="sources">
+        <div class="panel-heading"><div><h2>Data sources</h2><p>Freshness and sync status at the time of the demo snapshot</p></div></div>
+        <div id="source-list" class="source-list"></div>
+      </section>
+      <footer>All figures and order records are generated for this demo.</footer>
+    </main>
+  </div>
+  <noscript>This dashboard needs JavaScript to display the demo.</noscript>
+</body>
+</html>
